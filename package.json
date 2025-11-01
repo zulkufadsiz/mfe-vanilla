@@ -1,0 +1,25 @@
+{
+  "name": "mfe-vanilla",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev:container": "webpack serve --config container/webpack.config.js",
+    "dev:products": "webpack serve --config products/webpack.config.js",
+    "dev:orders": "webpack serve --config orders/webpack.config.js",
+    "dev:users": "webpack serve --config users/webpack.config.js",
+    "dev": "concurrently \"npm run dev:container\" \"npm run dev:products\" \"npm run dev:orders\" \"npm run dev:users\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "html-webpack-plugin": "^5.6.4",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1",
+    "webpack-dev-server": "^5.2.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

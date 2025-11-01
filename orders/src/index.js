@@ -1,0 +1,27 @@
+import { faker } from '@faker-js/faker';
+
+const createOrderItem = () => ({
+    id: faker.string.uuid(),
+    date: faker.date.past(),
+    productName: faker.commerce.productName(),
+    price: faker.commerce.price(),
+    amount: faker.number.int({ min: 1, max: 5 }),
+});
+
+const orderDetails = Array.from({ length: 5 }).map(() => createOrderItem());
+
+const mount = (el) => {
+    el.innerHTML = `
+    <h2>Orders</h2>
+    <ul id="orders-list"></ul>
+    `;
+    const ordersList = document.getElementById('orders-list');
+    orderDetails.forEach(order => {
+        const li = document.createElement('li');
+        li.textContent = `${order.productName} - ${order.amount} x $${order.price} (Order Date: ${new Date(order.date).toLocaleDateString()})`;
+        ordersList.appendChild(li);
+    });
+}
+const el = document.getElementById('dev-orders');
+
+mount(el);
