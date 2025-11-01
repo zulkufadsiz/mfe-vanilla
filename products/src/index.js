@@ -15,6 +15,13 @@ export const makeProduct = () => {
 
 export function mount(el) {
     el.innerHTML = `
+    <style>
+      #products-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+      #products-list li { padding: 12px; border: 1px solid #e1e1e1; border-radius: 6px; background: #fff; transition: box-shadow .12s; }
+      #products-list li:hover { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+      #products-list li .price { color: #1a7f37; font-weight: 600; margin-left: 8px; }
+      h1 { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin-bottom: 12px; }
+    </style>
     <h1>Products</h1>
     <ul id="products-list"></ul>
     `;
