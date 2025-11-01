@@ -11,8 +11,8 @@ plugins: [
 new ModuleFederationPlugin({
 name: 'container',
 remotes: {
-// products: 'products@http://localhost:8081/remoteEntry.js',
-// orders: 'orders@http://localhost:8082/remoteEntry.js',
+products: 'products@http://localhost:8081/remoteEntry.js',
+orders: 'orders@http://localhost:8082/remoteEntry.js',
 users: 'users@http://localhost:8083/remoteEntry.js',
 },
 shared: {},

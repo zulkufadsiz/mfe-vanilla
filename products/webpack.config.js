@@ -11,7 +11,7 @@ plugins: [
 new ModuleFederationPlugin({
 name: 'products',
 filename: 'remoteEntry.js',
-exposes: { './Products': './src/index.js' },
+exposes: { './ProductsPage': './src/index.js' },
 }),
 new HtmlWebpackPlugin({ template: './public/index.html' }),
 ],
