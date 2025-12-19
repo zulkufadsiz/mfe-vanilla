@@ -13,7 +13,7 @@ export const makeProduct = () => {
 };
 
 
-export function mount(el) {
+export default function mount(el) {
     el.innerHTML = `
     <style>
       #products-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -43,6 +43,7 @@ export function mount(el) {
 
 }
 
-const el = document.getElementById('dev-products');
-
-mount(el);
+if (process.env.NODE_ENV === 'development') {
+  const el = document.getElementById('dev-products');
+  mount(el);
+}

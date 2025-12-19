@@ -21,6 +21,10 @@ export default function mount(el) {
     el.textContent = currentUser ? `Hi, ${currentUser}` : 'Sign in';
 }
 
-const el = document.getElementById('dev-user');
 
-mount(el);
+
+if(process.env.NODE_ENV === 'development'){
+    const el = document.getElementById('dev-user');
+    mount(el);
+}
+

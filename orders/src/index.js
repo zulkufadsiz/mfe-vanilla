@@ -35,6 +35,11 @@ const mount = (el) => {
         ordersList.appendChild(li);
     });
 }
-const el = document.getElementById('dev-orders');
 
-mount(el);
+if (process.env.NODE_ENV === 'development') {
+    const el = document.getElementById('dev-orders');
+    mount(el);
+}
+
+
+export default mount;
